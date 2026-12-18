@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<link rel="preconnect" href="https://videos.pexels.com" crossorigin>
+<link rel="dns-prefetch" href="https://videos.pexels.com">
 <meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -441,7 +443,7 @@ header .logo{border:2px solid #5ccf2a;border-radius:12px;padding:5px 14px 5px 6p
 
 
 <section class="band hero" id="accueil">
-  <div class="bgs" aria-hidden="true"><video class="hv on" autoplay muted playsinline preload="auto" poster="photo1.jpg"></video><video class="hv2" muted playsinline preload="auto"></video></div>
+  <div class="bgs" aria-hidden="true"><video class="hv on" autoplay muted playsinline preload="auto" poster="photo1.jpg"><source media="(max-width:700px)" src="https://videos.pexels.com/video-files/2258736/2258736-sd_640_360_30fps.mp4" type="video/mp4"><source src="https://videos.pexels.com/video-files/2258736/2258736-hd_1280_720_30fps.mp4" type="video/mp4"></video><video class="hv2" muted playsinline preload="auto"></video></div>
   <div class="shade" aria-hidden="true"></div>
   <div class="sparks" aria-hidden="true"><i style="left:8%;animation-delay:0s;animation-duration:7s"></i><i style="left:18%;animation-delay:2.5s;animation-duration:9s"></i><i style="left:30%;animation-delay:1s;animation-duration:8s"></i><i style="left:44%;animation-delay:4s;animation-duration:10s"></i><i style="left:56%;animation-delay:0.5s;animation-duration:7.5s"></i><i style="left:66%;animation-delay:3s;animation-duration:9s"></i><i style="left:78%;animation-delay:1.8s;animation-duration:8.5s"></i><i style="left:88%;animation-delay:5s;animation-duration:9.5s"></i><i style="left:95%;animation-delay:2.2s;animation-duration:7s"></i><i style="left:38%;animation-delay:6s;animation-duration:8s"></i></div>
   <div class="wrap">
@@ -1057,9 +1059,10 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
 </script>
 <script>{
 const P='https://videos.pexels.com/video-files/';
-const clips=[P+'2258736/2258736-hd_1280_720_30fps.mp4',P+'3999371/3999371-hd_1280_720_24fps.mp4',P+'34965350/14811929_1280_720_32fps.mp4'];
+const small=matchMedia('(max-width:700px)').matches;
+const clips=small?[P+'2258736/2258736-sd_640_360_30fps.mp4',P+'3999371/3999371-sd_640_360_24fps.mp4',P+'34965350/14811927_640_360_32fps.mp4']:[P+'2258736/2258736-hd_1280_720_30fps.mp4',P+'3999371/3999371-hd_1280_720_24fps.mp4',P+'34965350/14811929_1280_720_32fps.mp4'];
 const a=document.querySelector('.hv'),b=document.querySelector('.hv2');
-if(a&&b&&clips.length===1){a.muted=true;a.loop=true;a.src=clips[0];a.play().catch(()=>{});b.remove()}else if(a&&b){let i=0,cur=a,nxt=b;a.muted=b.muted=true;a.src=clips[0];a.play().catch(()=>{});
+if(a&&b&&clips.length===1){a.muted=true;a.loop=true;a.src=clips[0];a.play().catch(()=>{});b.remove()}else if(a&&b){let i=0,cur=a,nxt=b;a.muted=b.muted=true;a.play().catch(()=>{});
 nxt.src=clips[1];nxt.load();
 setInterval(()=>{i=(i+1)%clips.length;nxt.currentTime=0;nxt.play().catch(()=>{});nxt.classList.add('on');cur.classList.remove('on');const old=cur;cur=nxt;nxt=old;setTimeout(()=>{nxt.pause();nxt.src=clips[(i+1)%clips.length];nxt.load()},1400)},6000);}
 }</script>
