@@ -374,6 +374,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 .thumb{display:block;width:76px;height:76px;border-radius:16px;overflow:hidden;border:2px solid #2f4a2f;margin-bottom:12px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .who3 article:hover .thumb{border-color:#5ccf2a}
+@media(max-width:600px){.grid{overflow-y:hidden;overscroll-behavior-x:contain;align-items:stretch}.svc{transform:none!important}}
 </style>
 </head>
 <body>
@@ -1005,11 +1006,11 @@ if('IntersectionObserver' in window){
 // Effet de relief 3D au survol (ordinateur seulement)
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   document.querySelectorAll('.svc,.who3 article,.acards article').forEach(c=>{
-    c.addEventListener('pointermove',e=>{if(!c.classList.contains('in'))return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.classList.add('tilt');c.style.transform=`perspective(700px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateZ(6px)`});
+    c.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!c.classList.contains('in'))return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.classList.add('tilt');c.style.transform=`perspective(700px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateZ(6px)`});
     c.addEventListener('pointerleave',()=>{c.style.transform='';setTimeout(()=>c.classList.remove('tilt'),150)});
   });
   const hero=document.querySelector('.hero'),badge=document.querySelector('.badge');
-  hero.addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;badge.style.transform=`perspective(800px) rotateY(${x*24}deg) rotateX(${-y*18}deg)`});
+  hero.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;badge.style.transform=`perspective(800px) rotateY(${x*24}deg) rotateX(${-y*18}deg)`});
   hero.addEventListener('pointerleave',()=>{badge.style.transform=''});
 }
 })();
