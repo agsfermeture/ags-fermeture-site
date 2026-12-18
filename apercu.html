@@ -405,6 +405,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 .ins>h3,.ins>.note{text-align:center;margin-inline:auto}
 .insband{background:#fff;width:100%;border-radius:14px;padding:clamp(18px,3vw,30px) clamp(16px,4vw,48px);display:flex;flex-wrap:wrap;justify-content:space-evenly;align-items:center;gap:clamp(14px,2.5vw,34px)}
 .insband img{width:clamp(74px,8.5vw,104px);height:clamp(40px,4.4vw,54px);object-fit:contain;display:block}
+@media(max-width:600px){#contrat,.nomob{display:none!important}}
 </style>
 </head>
 <body>
@@ -418,7 +419,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     </a>
     <nav aria-label="Menu principal">
       <a href="#services">Services</a>
-      <a href="#contrat">Contrat dépannage</a>
+      <a href="#contrat" class="nomob">Contrat dépannage</a>
       <a href="#avant-apres">Nos chantiers</a>
       <a href="#avis">Avis</a>
       <a href="#assurances">Assurances</a>
@@ -476,7 +477,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
       <article class="hl"><span class="thumb"><img src="https://images.unsplash.com/photo-1751838024459-5e79145905ef?w=240&h=240&fit=crop&q=80" alt="Immeuble parisien" loading="lazy" width="76" height="76"></span>
         <h3>Syndics et gestionnaires</h3><p>Un seul prestataire pour toutes les fermetures de vos résidences.</p>
         <ul><li>Contrat d'entretien et de dépannage</li><li>Portes d'immeuble, portails, parkings</li><li>Devis clairs pour vos assemblées</li></ul>
-        <a class="btn" href="#contrat">Voir le contrat</a></article>
+        <a class="btn" href="#devis">Demander un devis</a></article>
       <article><span class="thumb"><img src="https://images.unsplash.com/photo-1772110278109-984738b00da6?w=240&h=240&fit=crop&q=80" alt="Portail de maison" loading="lazy" width="76" height="76"></span>
         <h3>Particuliers</h3><p>Plus de confort et de sécurité chez vous.</p>
         <ul><li>Fenêtres alu et PVC, portes d'entrée</li><li>Portails, volets roulants, garage</li><li>Vérandas et stores bannes</li></ul>
@@ -579,6 +580,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   </div>
 </section>
 
+
+
 <section class="band contrat" id="contrat">
   <div class="wrap">
     <div>
@@ -593,8 +596,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     </ol>
   </div>
 </section>
-
-<div class="slash" aria-hidden="true"></div>
 
 <section class="band assur" id="assurances">
   <div class="wrap">
@@ -694,7 +695,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 <footer>
   <div class="wrap fgrid">
     <div><img src="logo.png" alt="AGS Fermeture" width="96" height="96" style="border-radius:50%"><p>Votre sécurité, notre savoir-faire. Menuiserie métallique, aluminium et PVC en Île-de-France.</p></div>
-    <div><b>Services</b><a href="#services">Rideaux métalliques</a><a href="#services">Vitrines et devantures</a><a href="#services">Fenêtres et portes</a><a href="#services">Portails et garde-corps</a><a href="#contrat">Contrat de dépannage</a></div>
+    <div><b>Services</b><a href="#services">Rideaux métalliques</a><a href="#services">Vitrines et devantures</a><a href="#services">Fenêtres et portes</a><a href="#services">Portails et garde-corps</a></div>
     <div><b>Le site</b><a href="#avant-apres">Nos chantiers</a><a href="#devis">Devis express</a><a href="#faq">Questions fréquentes</a></div>
     <div><b>Contact</b><a href="tel:+33769436666">07 69 43 66 66</a><a href="mailto:ags.fermeture@gmail.com">ags.fermeture@gmail.com</a><a href="https://wa.me/33769436666" target="_blank" rel="noopener">WhatsApp</a><span>7j/7 · Île-de-France</span></div>
   </div>
