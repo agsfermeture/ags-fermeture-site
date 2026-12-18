@@ -379,13 +379,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 @media(max-width:600px){.shade{background:linear-gradient(0deg,rgba(5,7,5,.85),rgba(5,7,5,.35) 70%)!important}.bgs video{object-position:50% 50%}}
 .hero .badge{display:none!important}
 @media(max-width:600px){
-.hero{flex-direction:column;align-items:stretch;padding-top:0!important;min-height:0!important}
-.hero .bgs{position:relative;inset:auto;width:100%;aspect-ratio:4/5;flex:none;margin:0}
-.hero .bgs video{object-fit:cover}
-.hero .bgs::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#050705 0%,rgba(5,7,5,.85) 22%,rgba(5,7,5,.15) 60%,rgba(5,7,5,.25) 100%);z-index:1}
-.hero>.wrap{margin-top:-46vw;position:relative;z-index:2}
-.hero .shade{display:none}
+.hero{min-height:0!important;padding-top:22px!important;padding-bottom:26px!important;align-items:flex-start}
+.hero .bgs{position:absolute;inset:0}
+.hero .bgs video{object-fit:cover;object-position:50% 40%}
+.hero .shade{display:block;background:linear-gradient(0deg,rgba(5,7,5,.88) 0%,rgba(5,7,5,.55) 45%,rgba(5,7,5,.35) 100%)!important}
 .hero .sparks{display:none}
+.hero h1{font-size:29px!important;line-height:1.1;margin-top:6px}
+.hero .slogan{font-size:15px;margin:0}
+.hero .txt>p{font-size:15px!important;margin-top:10px!important;line-height:1.45}
+.hero .ctas{margin-top:14px!important}
 }
 </style>
 </head>
