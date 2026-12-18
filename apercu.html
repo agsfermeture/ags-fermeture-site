@@ -1029,8 +1029,9 @@ if(first&&VOIX_FICHIER){
   let started=false;
   const autoPlay=()=>{if(started)return;audio=audio||new Audio(VOIX_FICHIER);audio.onended=()=>setOn(false);audio.currentTime=0;audio.play().then(()=>{started=true;setOn(true);try{sessionStorage.setItem('agsVoix','1')}catch(e){}}).catch(()=>{})};
   autoPlay();
-  const onGesture=e=>{if(e.target.closest&&e.target.closest('#voicebtn'))return;if(!started&&vb.getAttribute('aria-pressed')!=='true')autoPlay();['click','keydown','touchend'].forEach(t=>document.removeEventListener(t,onGesture,true))};
-  ['click','keydown','touchend'].forEach(t=>document.addEventListener(t,onGesture,true));
+  const EV=['click','keydown','touchend','pointerup'];
+  const onGesture=e=>{if(e.target.closest&&e.target.closest('#voicebtn')){EV.forEach(t=>document.removeEventListener(t,onGesture,true));return}if(started||vb.getAttribute('aria-pressed')==='true'){EV.forEach(t=>document.removeEventListener(t,onGesture,true));return}autoPlay()};
+  EV.forEach(t=>document.addEventListener(t,onGesture,true));
 }
 
 // Apparition en 3D des blocs au défilement
