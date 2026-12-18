@@ -23,17 +23,18 @@ figcaption small{display:block;color:#9fb39a;font-weight:400}
 </style>
 </head>
 <body>
-<h1>Choisis la vidéo du haut du site</h1>
+<h1>Choisis la vidéo du haut du site (2e série)</h1>
 <p>Chaque cadre montre la vidéo comme elle apparaîtra sur un téléphone, avec le texte par-dessus. Dis-moi juste le numéro que tu préfères.</p>
 <div class="g" id="g"></div>
 <script>
 {
 const V=[
- ['coverr-welding-metal-6568','Soudeur à l’atelier','Un soudeur avec masque, gerbes d’étincelles'],
- ['coverr-welding-torch-3108','Chalumeau de soudure','Gros plan sur la flamme et le métal'],
- ['coverr-using-an-angle-grinder-60','Ouvrier à la meuleuse','Plan large, étincelles dans la pénombre'],
- ['coverr-metal-framework-of-a-house-6196','Structure métallique','Charpente en acier, côté chantier'],
- ['coverr-angle-grinder-on-metal-2073','Vidéo actuelle','Meuleuse en très gros plan']
+ ['coverr-street-in-paris-9124','Rue de Paris','Une rue parisienne avec ses immeubles et ses commerces'],
+ ['coverr-alley-in-paris-5809','Ruelle parisienne','Ambiance Paris, plus calme'],
+ ['coverr-the-city-roads-at-night-4076','La ville la nuit','Lumières et circulation de nuit'],
+ ['coverr-construction-workers-in-the-city-5507','Ouvriers en ville','Équipe en tenue de chantier, en plein Paris urbain'],
+ ['coverr-construction-worker-walking-6415','Sur le chantier','Ouvrier en tenue qui marche sur un chantier'],
+ ['coverr-stone-building-3905','Immeuble en pierre','Façade d’immeuble, côté résidences et syndics']
 ];
 document.getElementById('g').innerHTML=V.map(([id,t,d],i)=>`<figure><div class="ph"><video autoplay muted loop playsinline preload="auto" src="https://cdn.coverr.co/videos/${id}/720p.mp4" onerror="this.src='https://cdn.coverr.co/videos/${id}/360p.mp4'"></video><div class="n">${i+1}</div><div class="ov"><b>Rideaux métalliques, portes, fenêtres et portails</b><span>07 69 43 66 66</span></div></div><figcaption>${i+1}. ${t}<small>${d}</small></figcaption></figure>`).join('');
 document.querySelectorAll('video').forEach(v=>{v.muted=true;v.play().catch(()=>{})});
