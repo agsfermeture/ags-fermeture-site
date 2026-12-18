@@ -1019,7 +1019,7 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
 </script>
 <script>{
 const P='https://videos.pexels.com/video-files/';
-const clips=[P+'2258736/2258736-hd_1280_720_30fps.mp4',P+'3999371/3999371-hd_1280_720_24fps.mp4',P+'34965350/14811929_1280_720_32fps.mp4',P+'14314931/14314931-hd_1280_720_50fps.mp4'];
+const clips=[P+'2258736/2258736-hd_1280_720_30fps.mp4',P+'3999371/3999371-hd_1280_720_24fps.mp4',P+'34965350/14811929_1280_720_32fps.mp4'];
 const a=document.querySelector('.hv'),b=document.querySelector('.hv2');
 if(a&&b&&clips.length===1){a.muted=true;a.loop=true;a.src=clips[0];a.play().catch(()=>{});b.remove()}else if(a&&b){let i=0,cur=a,nxt=b;a.muted=b.muted=true;a.src=clips[0];a.play().catch(()=>{});
 nxt.src=clips[1];nxt.load();
