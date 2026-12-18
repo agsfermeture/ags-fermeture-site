@@ -353,7 +353,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 .hero .stats{width:100%}
 .shade{background:linear-gradient(0deg,rgba(5,7,5,.92),rgba(5,7,5,.78))}
 }
-.bgs video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bgs video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+.bgs video.on{opacity:1}
 .shade{background:linear-gradient(0deg,rgba(5,7,5,.88),rgba(5,7,5,.5))!important}
 .svc .ill{margin:-22px -20px 14px;aspect-ratio:5/3;overflow:hidden;border-bottom:2px solid #5ccf2a;background:#0d120d}
 .svc .ill svg{width:100%;height:100%;display:block;margin:0;transition:transform .5s}
@@ -403,7 +404,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 
 
 <section class="band hero" id="accueil">
-  <div class="bgs" aria-hidden="true"><video class="hv" autoplay muted loop playsinline preload="auto" poster="photo1.jpg"><source src="https://videos.pexels.com/video-files/8551363/8551363-hd_1280_720_30fps.mp4" type="video/mp4"></video></div>
+  <div class="bgs" aria-hidden="true"><video class="hv on" autoplay muted playsinline preload="auto" poster="photo1.jpg"></video><video class="hv2" muted playsinline preload="auto"></video></div>
   <div class="shade" aria-hidden="true"></div>
   <div class="sparks" aria-hidden="true"><i style="left:8%;animation-delay:0s;animation-duration:7s"></i><i style="left:18%;animation-delay:2.5s;animation-duration:9s"></i><i style="left:30%;animation-delay:1s;animation-duration:8s"></i><i style="left:44%;animation-delay:4s;animation-duration:10s"></i><i style="left:56%;animation-delay:0.5s;animation-duration:7.5s"></i><i style="left:66%;animation-delay:3s;animation-duration:9s"></i><i style="left:78%;animation-delay:1.8s;animation-duration:8.5s"></i><i style="left:88%;animation-delay:5s;animation-duration:9.5s"></i><i style="left:95%;animation-delay:2.2s;animation-duration:7s"></i><i style="left:38%;animation-delay:6s;animation-duration:8s"></i></div>
   <div class="wrap">
@@ -1016,6 +1017,13 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
 }
 })();
 </script>
-<script>{const v=document.querySelector(".hv");if(v){v.muted=true;const p=()=>v.play().catch(()=>{});p();v.addEventListener("pause",()=>setTimeout(p,300));}}</script>
+<script>{
+const P='https://videos.pexels.com/video-files/';
+const clips=[P+'36197457/15350497_720_1280_30fps.mp4',P+'2258736/2258736-hd_1280_720_30fps.mp4',P+'34965350/14811929_1280_720_32fps.mp4',P+'3999371/3999371-hd_1280_720_24fps.mp4',P+'14314931/14314931-hd_1280_720_50fps.mp4'];
+const a=document.querySelector('.hv'),b=document.querySelector('.hv2');
+if(a&&b){let i=0,cur=a,nxt=b;a.muted=b.muted=true;a.src=clips[0];a.play().catch(()=>{});
+nxt.src=clips[1];nxt.load();
+setInterval(()=>{i=(i+1)%clips.length;nxt.currentTime=0;nxt.play().catch(()=>{});nxt.classList.add('on');cur.classList.remove('on');const old=cur;cur=nxt;nxt=old;setTimeout(()=>{nxt.pause();nxt.src=clips[(i+1)%clips.length];nxt.load()},1400)},6000);}
+}</script>
 </body>
 </html>
