@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /apercu.html
+Disallow: /videos.html
+
+Sitemap: https://ags-fermeture.fr/sitemap.xml
