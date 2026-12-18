@@ -378,6 +378,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 @media(max-width:600px){.grid{overflow-y:hidden;overscroll-behavior-x:contain;align-items:stretch}.svc{transform:none!important}}
 @media(max-width:600px){.shade{background:linear-gradient(0deg,rgba(5,7,5,.85),rgba(5,7,5,.35) 70%)!important}.bgs video{object-position:50% 50%}}
 .hero .badge{display:none!important}
+@media(max-width:600px){
+.hero{flex-direction:column;align-items:stretch;padding-top:0!important;min-height:0!important}
+.hero .bgs{position:relative;inset:auto;width:100%;aspect-ratio:16/9;flex:none;margin-bottom:18px;border-bottom:2px solid #5ccf2a}
+.hero .bgs video{object-fit:cover}
+.hero .shade{display:none}
+.hero .sparks{display:none}
+}
 </style>
 </head>
 <body>
