@@ -355,7 +355,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 }
 .bgs video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .shade{background:linear-gradient(0deg,rgba(5,7,5,.88),rgba(5,7,5,.5))!important}
-@media(prefers-reduced-motion:reduce){.bgs video{display:none}.bgs{background:url(photo1.jpg) center/cover}}
 </style>
 </head>
 <body>
@@ -870,5 +869,6 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
 }
 })();
 </script>
+<script>{const v=document.querySelector(".hv");if(v){v.muted=true;const p=()=>v.play().catch(()=>{});p();v.addEventListener("pause",()=>setTimeout(p,300));}}</script>
 </body>
 </html>
