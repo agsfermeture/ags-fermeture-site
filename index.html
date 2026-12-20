@@ -732,7 +732,7 @@ header .logo{border:2px solid #5ccf2a;border-radius:12px;padding:5px 14px 5px 6p
   <p>Ce site n'enregistre aucune donnée vous concernant. Le formulaire de devis ne stocke rien : il ouvre simplement WhatsApp ou votre messagerie avec votre demande déjà rédigée. Les informations que vous nous envoyez (nom, téléphone, adresse, photos) servent uniquement à répondre à votre demande et à réaliser l'intervention. Elles ne sont ni vendues ni cédées à des tiers, et sont conservées le temps nécessaire au suivi de la relation commerciale.</p>
   <p>Conformément au RGPD, vous pouvez demander à consulter, corriger ou supprimer vos données en écrivant à ags.fermeture@gmail.com. Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr).</p>
   <h3>Cookies</h3>
-  <p>Ce site n'utilise aucun cookie publicitaire ni de mesure d'audience. Les polices de caractères sont chargées depuis le service Google Fonts, ce qui transmet votre adresse IP à Google lors de l'affichage de la page.</p>
+  <p>Avec votre accord, ce site dépose un cookie Google Ads qui sert uniquement à mesurer si nos annonces amènent des appels ou des messages WhatsApp. Sans votre accord, aucun cookie publicitaire n'est déposé : Google reçoit seulement un signal anonyme lors d'un clic sur le numéro. Vous pouvez changer d'avis en vidant les données de ce site dans votre navigateur. Les polices de caractères sont chargées depuis Google Fonts, ce qui transmet votre adresse IP à Google lors de l'affichage de la page.</p>
   <h3>Devis et tarifs</h3>
   <p>Les devis et le déplacement sont gratuits. Le prix est indiqué avant tout début de travaux.</p>
   <h3 id="ml-med-t">Médiation de la consommation</h3>
@@ -1081,5 +1081,34 @@ let go=false;const kick=()=>{if(go||sd)return;go=true;startHero()};
 ['scroll','touchstart','pointermove','keydown'].forEach(e=>addEventListener(e,kick,{once:true,passive:true}));
 if(!matchMedia('(max-width:700px)').matches)addEventListener('load',()=>setTimeout(kick,3500));
 }</script>
+<!-- Suivi des appels Google Ads (Consent Mode) -->
+<style>
+.ckb{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:460px;background:#141914;color:#eef3ec;border:1px solid #253025;border-radius:12px;padding:14px 16px;font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.ckb p{margin:0 0 10px}
+.ckb .b{display:flex;gap:8px;flex-wrap:wrap}
+.ckb button{font:inherit;font-weight:700;border-radius:8px;padding:8px 14px;cursor:pointer;border:1px solid #253025;background:transparent;color:#eef3ec}
+.ckb button.ok{background:#5ccf2a;border-color:#5ccf2a;color:#0b0d0b}
+@media(max-width:700px){.ckb{bottom:72px}}
+</style>
+<div class="ckb" id="ckb" role="dialog" aria-label="Cookies" hidden>
+<p>Nous utilisons un cookie Google Ads uniquement pour savoir si nos annonces amènent des appels. Rien n'est revendu.</p>
+<div class="b"><button type="button" class="ok" id="ckok">Accepter</button><button type="button" id="ckno">Refuser</button></div>
+</div>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+(function(){var A='AW-18643527957',c=null;try{c=localStorage.getItem('ags_consent')}catch(e){}
+var g=c==='y'?'granted':'denied';
+gtag('consent','default',{ad_storage:g,ad_user_data:g,ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
+gtag('set','url_passthrough',true);gtag('js',new Date());gtag('config',A);
+function load(){if(window._agsTag)return;window._agsTag=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+A;document.head.appendChild(s);}
+['scroll','touchstart','pointermove','keydown'].forEach(function(e){addEventListener(e,load,{once:true,passive:true})});
+addEventListener('load',function(){setTimeout(load,4000)});
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href^="tel:"],a[href*="wa.me/"]');if(a){load();gtag('event','conversion',{send_to:A+'/g2M3CJW85tAdEJXS9rlF'});}},true);
+var b=document.getElementById('ckb');
+function set(v){try{localStorage.setItem('ags_consent',v)}catch(e){}var s=v==='y'?'granted':'denied';gtag('consent','update',{ad_storage:s,ad_user_data:s});b.hidden=true;}
+if(c===null&&b){b.hidden=false;document.getElementById('ckok').onclick=function(){set('y')};document.getElementById('ckno').onclick=function(){set('n')};}
+})();
+</script>
+
 </body>
 </html>
